@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 8th Anniversary ❤️</title>
+
+<style>
+
+body{
+background:black;
+color:white;
+text-align:center;
+font-family:Georgia;
+padding-top:60px;
+overflow:hidden;
+}
+
+h1{
+color:gold;
+font-size:2.5rem;
+}
+
+.timer{
+margin:20px;
+font-size:1.3rem;
+}
+
+.heart{
+position:fixed;
+color:red;
+bottom:-20px;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(0);}
+to{transform:translateY(-100vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Happy 8th Anniversary ❤️</h1>
+
+<div id="timer" class="timer"></div>
+
+<p>"Tum meri zindagi ki sabse haseen sachai ho."</p>
+
+<h2>1,00,000 Times I Love You...</h2>
+
+<p>Duniya ki sabse pyari biwi ke liye, tumhare pati ki taraf se.</p>
+
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+
+// RELATIONSHIP DATE CHANGE KARNA!
+const startDate = new Date("2017-02-14");
+
+function updateTimer(){
+const now = new Date();
+const diff = now - startDate;
+
+const days = Math.floor(diff/(1000*60*60*24));
+const years = Math.floor(days/365);
+const months = Math.floor(days/30);
+const weeks = Math.floor(days/7);
+
+document.getElementById("timer").innerHTML =
+years+" Years • "+months+" Months • "+weeks+" Weeks • "+days+" Days";
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+function heart(){
+const h=document.createElement("div");
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.innerHTML="❤️";
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),5000);
+}
+
+setInterval(heart,300);
+
+</script>
+
+</body>
+</html>
